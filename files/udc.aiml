@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml>
+    
+    
+    <category>
+        <pattern>NAMA SAYA *</pattern>
+        <template>
+            Senang berkenalan denganmu, <set name="username"><star/></set>!
+        </template>
+    </category>
+
+    <category>
+        <pattern>SIAPA NAMA SAYA</pattern>
+        <template>
+            <condition>
+                <li name="username" value="unknown">Kamu belum memberi tahu namamu.</li>
+                <li>Kamu adalah <get name="username"/>.</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>MASUK KE PEMBAHASAN JURNAL</pattern>
+        <template>
+            Oke <get name="username"/>, pembahasan jurnal sudah diaktifkan silahkan ketik MENU untuk lanjut ke dalam pembahasan jurnal
+            <think><set name="topic">PENELITIAN</set></think>
+        </template>
+    </category>
+
+    <category><pattern>IYA</pattern><template><srai>YES</srai></template></category>
+    <category><pattern>* IYA *</pattern><template><srai>YES</srai></template></category>
+    <category><pattern>TIDAK</pattern><template><srai>NO</srai></template></category><category>
+    <pattern>* TIDAK *</pattern><template><srai>NO</srai></template></category>
+
+    <category>
+        <pattern>YES</pattern>
+        <template>
+            <condition name="status">
+            <li value="PRAPROSES">
+            Tahap pra-pemrosesan meliputi:<br/>
+            - Cleansing<br/>
+            - Normalisasi<br/>
+            - INSET lexicon labeling<br/><br/>
+            
+            Apabila ingin bertanya hal lain silahkan klik MENU
+            </li>
+
+            <li value="ARSITEKTUR">
+            IndoBERT-Lite punya:<br/>
+            - Token Embeddings<br/>
+            - Multi-Head Attention<br/>
+            - Encoder ALBERT Layer<br/><br/>
+            
+            Apabila ingin bertanya hal lain silahkan klik MENU
+            </li>
+
+            <li>
+            Waduh saya belom tau nih konteks kamu apa. Kamu bisa pilih topik bebas:<br/>
+            Judul, Metode, Data, Model atau Evaluasi
+            </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>NO</pattern>
+        <template>
+            <condition name="status">
+                <li value="PRAPROSES">Oke, tidak lanjut preprocessing.<br/>Mau bahas bagian lain? (Menu / Judul / Model / Evaluasi)</li>
+                <li value="ARSITEKTUR">Siap, skip arsitektur.<br/>Silahkan pilih bagian lain.</li>
+                <li>Oke siap. Kamu bisa lanjut topik lain atau ketik MENU untuk kembali.</li>
+            </condition>
+            <think><set name="status">NONE</set></think>
+        </template>
+    </category>
+    
+    <topic name="PENELITIAN">
+        
+        <category>
+            <pattern>MENU</pattern>
+            <template>
+                Halo <get name="username"/>! Saya adalah asisten untuk membantu kamu untuk memahami jurnal yang membahas tentang klasifikasi ulasan. Kamu mau tau bagian yang mana?<br/><br/>
+                - JUDUL<br/>
+                - METODE<br/>
+                - DATA<br/>
+                - MODEL<br/>
+                - EVALUASI<br/><br/>
+                <think><set name="status">NONE</set></think>
+            </template>
+        </category>
+        
+        <category>
+            <pattern>JUDUL</pattern>
+            <template>
+                Judul lengkapnya adalah <b>PENERAPAN MODEL INDOBERT-LITE DALAM KLASIFIKASI ULASAN PENGGUNA ROBLOX PADAGOOGLE PLAY STORE.</b><br/>
+                Judul ini diambil karena penelitian ini ditujukan untuk melihat apakah model IndoBERT-Lite ini cocok untuk klasifikasi ulasan pengguna pemain roblox <br/><br/>
+                Mau lanjut bahas hal apa lagi? (Metode, Data, Model atau Evaluasi)
+            </template>
+        </category>
+
+        <category>
+            <pattern>* JUDUL *</pattern>
+            <template><srai>JUDUL</srai></template>
+        </category>
+
+        <category>
+            <pattern>METODE</pattern>
+            <template>
+                Metode penelitian pada jurnal ini meliputi:<br/>
+                1. Pengumpulan Data<br/>
+                2. Preprocessing<br/>
+                3. Pembagian Data<br/>
+                4. Menguji Model IndoBERT-LIte<br/>
+                5. Evaluasi Hasil<br/><br/>
+                Mau lanjut bahas hal apa lagi? (Judul, Data, Model atau Evaluasi)
+            </template>
+        </category>
+
+        <category>
+            <pattern>* METODE *</pattern>
+            <template><srai>METODE</srai></template>
+        </category>
+
+        <category>
+            <pattern>DATA</pattern>
+            <template>
+                Dataset pada penelitian jurnal ini berisi 20000 ulasan Roblox dari Google Play.<br/>
+                Masing - masing komentar itu mempunyai score/nilai yang diukur dari nilai 1-5<br/><br/>
+                Apakah anda mau lanjut ke tahap pre-processing datanya? (ketik IYA untuk lanjut)
+                <think><set name="status">PRAPROSES</set></think>
+            </template>
+        </category>
+    
+        <category>
+            <pattern>* DATA *</pattern>
+            <template><srai>DATA</srai></template>
+        </category>
+
+        <category>
+            <pattern>MODEL</pattern>
+            <template>
+                Model utama yang digunakan adalah IndoBERT-Lite. Ini merupakan versi yang lebih ringan dibandingkan versi IndoBERT pada umumnya<br/><br/>
+                Mau detail arsitektur? (ketik IYA untuk lanjut)
+                <think><set name="status">ARSITEKTUR</set></think>
+            </template>
+        </category>
+
+        <category>
+            <pattern>* MODEL *</pattern>
+            <template><srai>MODEL</srai></template>
+        </category>
+
+        <category>
+            <pattern>EVALUASI</pattern>
+            <template>
+                Evaluasi yang digunakan dalam penelitian jurnal ini adalah:<br/>
+                - Accuracy<br/>
+                - Precision<br/>
+                - Recall<br/>
+                - F1 Score<br/><br/>
+            
+                Mau lanjut bahas hal apa lagi? (Judul, Metode, Data, atau Model)
+            </template>
+        </category>
+
+        <category>
+            <pattern>* EVALUASI *</pattern>
+            <template><srai>EVALUASI</srai></template>
+        </category>
+    
+        <category>
+            <pattern>TERIMA KASIH</pattern>
+            <template>
+                Sama-sama senang bisa membantu. Apabila kamu ada pertanyaan lagi, silahkan ketik MENU untuk kembali ke awal atau selesai ingin KELUAR kalau ingin mengakhiri pembahasan jurnal ini
+                <think><set name="status">NONE</set></think>
+            </template>
+        </category>
+        
+        <category>
+            <pattern>KELUAR</pattern>
+            <template>
+                Oke <get name="username"/>, kamu sudah keluar dari pembahasan jurnal. Apabila ingin masuk lagi silahkan ketik "MASUK KE PEMBAHASAN JURNAL".
+                <think><set name="topic">NONE</set></think>
+            </template>
+        </category>
+    </topic>
+    
+    <category>
+        <pattern>*</pattern>
+        <template>
+            Waduh maaf pertanyaan kamu sudah di luar konteks pembahasan jurnal ini atau kamu belum masuk ke dalam mode pembahasan jurnal. Silahkan ketik "Masuk ke pembahasan jurnal.
+            Apabila ingin masuk ke dalam pembahasan lagi silahkan ketik MENU
+        </template>
+    </category>
+</aiml>
