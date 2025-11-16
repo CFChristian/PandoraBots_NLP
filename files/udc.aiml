@@ -188,7 +188,7 @@
     <category>
         <pattern>*</pattern>
         <template>
-            Waduh maaf pertanyaan kamu sudah di luar konteks pembahasan jurnal ini atau kamu belum masuk ke dalam mode pembahasan jurnal. Silahkan ketik "Masuk ke pembahasan jurnal.
+            Waduh maaf pertanyaan kamu sudah di luar konteks pembahasan jurnal ini atau kamu belum masuk ke dalam mode pembahasan jurnal. Silahkan ketik "MASUK KE PEMBAHASAN JURNAL".
             Apabila ingin masuk ke dalam pembahasan lagi silahkan ketik MENU
         </template>
     </category>
